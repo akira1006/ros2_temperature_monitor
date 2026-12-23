@@ -1,0 +1,41 @@
+name: ROS 2 Temperature Monitor Test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup ROS 2 Jazzy
+        uses: ros-tooling/setup-ros@v0.7
+        with:
+          required-ros-distributions: jazzy
+
+      - name: Install dependencies
+        run: |
+          sudo apt update
+          sudo apt install -y python3-pytest python3-colcon-common-extensions
+
+      - name: Build package
+        run: |
+          mkdir -p ~/ros2_ws/src
+          ln -s "$GITHUB_WORKSPACE" ~/ros2_ws/src/ros2_temperature_monitor
+          cd ~/ros2_ws
+          source /opt/ros/jazzy/setup.bash
+          colcon build --packages-select ros2_temperature_monitor
+        shell: bash
+
+      - name: Run tests
+        run: |
+          cd ~/ros2_ws
+          source /opt/ros/jazzy/setup.bash
+          source install/setup.bash
+          colcon test --packages-select ros2_temperature_monitor
+          colcon test-result --verbose
+        shell: bash
