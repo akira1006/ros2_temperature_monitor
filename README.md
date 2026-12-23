@@ -1,4 +1,6 @@
 # ros2_temperature_monitor
+
+![ROS 2 Temperature Monitor Test](https://github.com/akira1006/ros2_temperature_monitor/actions/workflows/test.yml/badge.svg)
  
 ## 概要
  
