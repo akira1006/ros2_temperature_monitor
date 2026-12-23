@@ -9,32 +9,32 @@ from std_msgs.msg import Float32, String
 
 def judge_temperature(temperature):
     if temperature < 30:
-        return "正常"
+        return '正常'
     elif temperature < 40:
-        return "注意"
+        return '注意'
     else:
-        return "危険"
+        return '危険'
 
 
 class TemperatureMonitor(Node):
 
     def __init__(self):
-        super().__init__("temperature_monitor")
+        super().__init__('temperature_monitor')
 
         self.subscription = self.create_subscription(
             Float32,
-            "temperature",
+            'temperature',
             self.temperature_callback,
             10
         )
 
         self.publisher = self.create_publisher(
             String,
-            "temperature_status",
+            'temperature_status',
             10
         )
 
-        self.get_logger().info("温度異常判定を開始しました")
+        self.get_logger().info('温度異常判定を開始しました')
 
     def temperature_callback(self, msg):
         temperature = msg.data
@@ -47,7 +47,7 @@ class TemperatureMonitor(Node):
         self.publisher.publish(result)
 
         self.get_logger().info(
-            f"温度: {temperature:.1f} ℃ 判定: {status}"
+            f'温度: {temperature:.1f} ℃ 判定: {status}'
         )
 
 
@@ -64,5 +64,5 @@ def main(args=None):
         rclpy.shutdown()
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     main()
